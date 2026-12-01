@@ -1,7 +1,13 @@
 package chamados;
+import java.util.ArrayList;
+import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args){
+        ArrayList<Chamado> listaChamados = new ArrayList<>();
+
+        Scanner entrada = new Scanner(System.in);
+
     Chamado chamado1=new Chamado();
     chamado1.setTitulo("Computador quebrou");
     chamado1.setId(1);
@@ -10,12 +16,10 @@ public class Main {
     chamado1.setStatus(Status.ABERTO);
     chamado1.setCategoria(Categoria.HARDWARE);
 
-        System.out.println("ID: "+chamado1.getId());
-        System.out.println("Título: "+chamado1.getTitulo());
-        System.out.println("Descrição: "+chamado1.getDescricao());
-        System.out.println("Prioridade: "+chamado1.getPrioridade());
-        System.out.println("Status: "+chamado1.getStatus());
-        System.out.println("Categoria: "+chamado1.getCategoria());
+    listaChamados.add(chamado1);
+
+
+
 
         Chamado chamado2=new Chamado();
         chamado2.setTitulo("Impressora quebrou");
@@ -25,22 +29,36 @@ public class Main {
         chamado2.setStatus(Status.CONCLUIDO);
         chamado2.setCategoria(Categoria.SOFTWARE);
 
-        System.out.println("ID: "+chamado2.getId());
-        System.out.println("Título: "+chamado2.getTitulo());
-        System.out.println("Descrição: "+chamado2.getDescricao());
-        System.out.println("Prioridade: "+chamado2.getPrioridade());
-        System.out.println("Status: "+chamado2.getStatus());
-        System.out.println("Categoria: "+chamado2.getCategoria());
+        listaChamados.add(chamado2);
 
-    for (Prioridade p:Prioridade.values()){
-        System.out.println(p);
-    }
-    for (Status p:Status.values()){
-            System.out.println(p);
+
+        for (Chamado chamado : listaChamados){
+            System.out.println("ID: "+chamado.getId());
+            System.out.println("Título: "+chamado.getTitulo());
+            System.out.println("Descrição: "+chamado.getDescricao());
+            System.out.println("Prioridade: "+chamado.getPrioridade());
+            System.out.println("Status: "+chamado.getStatus());
+            System.out.println("Categoria: "+chamado.getCategoria());
         }
-    for (Categoria p:Categoria.values()){
-            System.out.println(p);
+
+        Chamado chamadoEncontrado = null;
+
+        System.out.println("Digite o Id da chamada para buscar: ");
+        int idBusca=entrada.nextInt();
+
+        for (Chamado chamado : listaChamados){
+            if (idBusca==chamado.getId()){
+                chamadoEncontrado=chamado;
+                break;
+            }
         }
+        if (chamadoEncontrado!=null){
+            System.out.println("Chamado encontrado: "+chamadoEncontrado.getTitulo());
+        } else {
+            System.out.println("Chamado não encontrado");
+        }
+
+        entrada.close();
     }
 
     }
