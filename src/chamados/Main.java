@@ -53,7 +53,69 @@ public class Main {
             }
         }
         if (chamadoEncontrado!=null){
-            System.out.println("Chamado encontrado: "+chamadoEncontrado.getTitulo());
+
+            if (chamadoEncontrado.getStatus()==Status.CONCLUIDO){
+                System.out.println("Não é possível alterar um chamado concluído");
+            } else {
+                System.out.println("Chamado encontrado! " + chamadoEncontrado.getTitulo());
+                System.out.println("Escolha a nova prioridade do chamado: ");
+                System.out.println("1 - Baixa");
+                System.out.println("2 - Media");
+                System.out.println("3 - Alta");
+                int altPrioridade = entrada.nextInt();
+
+
+                    while (!(altPrioridade==1 || altPrioridade==2 || altPrioridade==3)){
+                        System.out.println("Digite um número válido");
+                        altPrioridade= entrada.nextInt();
+                }
+
+                switch (altPrioridade){
+                    case 1:
+                        chamadoEncontrado.setPrioridade(Prioridade.BAIXA);
+                        break;
+                    case 2:
+                        chamadoEncontrado.setPrioridade(Prioridade.MEDIA);
+                        break;
+                    case 3:
+                        chamadoEncontrado.setPrioridade(Prioridade.ALTA);
+                        break;
+                }
+
+
+                System.out.println("Escolha o novo status do chamado: ");
+                System.out.println("1 - Aberto");
+                System.out.println("2 - Em andamento");
+                System.out.println("3 - Concluído");
+                int altStatus = entrada.nextInt();
+
+                while (!(altStatus==1 || altStatus==2 || altStatus==3)){
+                    System.out.println("Digite um número válido");
+                    altStatus= entrada.nextInt();
+                }
+
+                switch (altStatus){
+                    case 1:
+                        chamadoEncontrado.setStatus(Status.ABERTO);
+                        break;
+                    case 2:
+                        chamadoEncontrado.setStatus(Status.EM_ANDAMENTO);
+                        break;
+                    case 3:
+                        chamadoEncontrado.setStatus(Status.CONCLUIDO);
+                        break;
+                }
+
+
+            System.out.println("Chamado atualizado");
+                System.out.println("ID: "+chamadoEncontrado.getId());
+                System.out.println("Título: "+chamadoEncontrado.getTitulo());
+                System.out.println("Descrição: "+chamadoEncontrado.getDescricao());
+                System.out.println("Prioridade: "+chamadoEncontrado.getPrioridade());
+                System.out.println("Status: "+chamadoEncontrado.getStatus());
+                System.out.println("Categoria: "+chamadoEncontrado.getCategoria());
+
+            }
         } else {
             System.out.println("Chamado não encontrado");
         }
