@@ -1,128 +1,230 @@
 package chamados;
+
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
-    public static void main(String[] args){
+    static Scanner entrada = new Scanner(System.in);
+    static void main() {
         ArrayList<Chamado> listaChamados = new ArrayList<>();
 
-        Scanner entrada = new Scanner(System.in);
 
-    Chamado chamado1=new Chamado();
-    chamado1.setTitulo("Computador quebrou");
-    chamado1.setId(1);
-    chamado1.setDescricao("Monitor não da vídeo");
-    chamado1.setPrioridade(Prioridade.ALTA);
-    chamado1.setStatus(Status.ABERTO);
-    chamado1.setCategoria(Categoria.HARDWARE);
+        int opcao = -1;
+        int id = 1;
+        while (opcao != 0) {
 
-    listaChamados.add(chamado1);
+            menu();
 
+            opcao = validar(0,5);
 
+            switch (opcao) {
+                case 1:
+                    System.out.println("Cadastrar chamado");
+                    Chamado chamado = new Chamado();
+                    chamado.setId(id);
+                    id++;
 
+                    System.out.println("Digite o título: ");
+                    String titulo = entrada.nextLine();
+                    chamado.setTitulo(titulo);
 
-        Chamado chamado2=new Chamado();
-        chamado2.setTitulo("Impressora quebrou");
-        chamado2.setId(2);
-        chamado2.setDescricao("Não imprimi");
-        chamado2.setPrioridade(Prioridade.BAIXA);
-        chamado2.setStatus(Status.CONCLUIDO);
-        chamado2.setCategoria(Categoria.SOFTWARE);
+                    System.out.println("Digite a descrição: ");
+                    String descricao = entrada.nextLine();
+                    chamado.setDescricao(descricao);
 
-        listaChamados.add(chamado2);
+                    prioridade(chamado);
 
+                    categoria(chamado);
 
-        for (Chamado chamado : listaChamados){
-            System.out.println("ID: "+chamado.getId());
-            System.out.println("Título: "+chamado.getTitulo());
-            System.out.println("Descrição: "+chamado.getDescricao());
-            System.out.println("Prioridade: "+chamado.getPrioridade());
-            System.out.println("Status: "+chamado.getStatus());
-            System.out.println("Categoria: "+chamado.getCategoria());
-        }
+                    chamado.setStatus(Status.ABERTO);
 
-        Chamado chamadoEncontrado = null;
+                    listaChamados.add(chamado);
 
-        System.out.println("Digite o Id da chamada para buscar: ");
-        int idBusca=entrada.nextInt();
+                    break;
+                case 2:
+                    System.out.println("Listar chamados");
 
-        for (Chamado chamado : listaChamados){
-            if (idBusca==chamado.getId()){
-                chamadoEncontrado=chamado;
-                break;
-            }
-        }
-        if (chamadoEncontrado!=null){
+                    if (listaChamados.isEmpty()) {
+                        System.out.println("Nenhum chamado cadastrado");
+                    } else {
+                        for (Chamado lista : listaChamados) {
+                            exibirChamado(lista);
+                        }
+                    }
 
-            if (chamadoEncontrado.getStatus()==Status.CONCLUIDO){
-                System.out.println("Não é possível alterar um chamado concluído");
-            } else {
-                System.out.println("Chamado encontrado! " + chamadoEncontrado.getTitulo());
-                System.out.println("Escolha a nova prioridade do chamado: ");
-                System.out.println("1 - Baixa");
-                System.out.println("2 - Media");
-                System.out.println("3 - Alta");
-                int altPrioridade = entrada.nextInt();
+                    break;
+                case 3:
+                    System.out.println("Buscar Chamados");
 
 
-                    while (!(altPrioridade==1 || altPrioridade==2 || altPrioridade==3)){
-                        System.out.println("Digite um número válido");
-                        altPrioridade= entrada.nextInt();
-                }
+                    Chamado chamadoEncontrado = buscarChamadoPorId(listaChamados);
+                    if (chamadoEncontrado != null) {
+                        exibirChamado(chamadoEncontrado);
+                    } else {
+                        System.out.println("Chamado não encontrado");
+                    }
 
-                switch (altPrioridade){
-                    case 1:
-                        chamadoEncontrado.setPrioridade(Prioridade.BAIXA);
-                        break;
-                    case 2:
-                        chamadoEncontrado.setPrioridade(Prioridade.MEDIA);
-                        break;
-                    case 3:
-                        chamadoEncontrado.setPrioridade(Prioridade.ALTA);
-                        break;
-                }
+                    break;
+                case 4:
+                    System.out.println("Atualizar Chamado");
 
+                    chamadoEncontrado = buscarChamadoPorId(listaChamados);
 
-                System.out.println("Escolha o novo status do chamado: ");
-                System.out.println("1 - Aberto");
-                System.out.println("2 - Em andamento");
-                System.out.println("3 - Concluído");
-                int altStatus = entrada.nextInt();
+                    if (chamadoEncontrado == null) {
+                        System.out.println("Chamado não encontrado");
+                    } else if (chamadoEncontrado.getStatus() == Status.CONCLUIDO) {
+                        System.out.println("Um chamado já concluído não pode ser atualizado");
 
-                while (!(altStatus==1 || altStatus==2 || altStatus==3)){
-                    System.out.println("Digite um número válido");
-                    altStatus= entrada.nextInt();
-                }
+                    } else {
+                        System.out.println("Chamado econtrado - " + chamadoEncontrado.getTitulo());
+                        System.out.println("Escolha o que atualizar");
+                        System.out.println("1 - Prioridade");
+                        System.out.println("2 - Categoria");
+                        System.out.println("3 - Status");
+                        int atualizar = Integer.parseInt(entrada.nextLine());
+                        switch (atualizar) {
+                            case 1:
+                                prioridade(chamadoEncontrado);
+                                break;
+                            case 2:
+                                categoria(chamadoEncontrado);
+                                break;
+                            case 3:
+                                status(chamadoEncontrado);
+                        }
+                    }
+                    break;
+                case 5:
+                    System.out.println("Finalizar Chamado");
 
-                switch (altStatus){
-                    case 1:
-                        chamadoEncontrado.setStatus(Status.ABERTO);
-                        break;
-                    case 2:
-                        chamadoEncontrado.setStatus(Status.EM_ANDAMENTO);
-                        break;
-                    case 3:
+                    chamadoEncontrado = buscarChamadoPorId(listaChamados);
+
+                    if (chamadoEncontrado == null){
+                        System.out.println("Chamado não encontrado");
+                    }else if (chamadoEncontrado.getStatus()==Status.CONCLUIDO) {
                         chamadoEncontrado.setStatus(Status.CONCLUIDO);
-                        break;
-                }
 
+                        System.out.println("Esse chamado já está finalizado");
+                    } else {
+                        System.out.println("Chamado concluído com sucesso!");
+                    }
 
-            System.out.println("Chamado atualizado");
-                System.out.println("ID: "+chamadoEncontrado.getId());
-                System.out.println("Título: "+chamadoEncontrado.getTitulo());
-                System.out.println("Descrição: "+chamadoEncontrado.getDescricao());
-                System.out.println("Prioridade: "+chamadoEncontrado.getPrioridade());
-                System.out.println("Status: "+chamadoEncontrado.getStatus());
-                System.out.println("Categoria: "+chamadoEncontrado.getCategoria());
-
+                    break;
+                case 0:
+                    System.out.println("Encerrando sistema");
+                    break;
             }
-        } else {
-            System.out.println("Chamado não encontrado");
         }
 
         entrada.close();
     }
 
+    public static void menu(){
+        System.out.println("---Central de Chamados---");
+        System.out.println("1 - Cadastrar Chamado");
+        System.out.println("2 - Listar Chamados");
+        System.out.println("3 - Buscar Chamados");
+        System.out.println("4 - Atualizar Chamado");
+        System.out.println("5 - Finalizar Chamado");
+        System.out.println("0 - Sair");
     }
+
+    public static void prioridade(Chamado chamado){
+        System.out.println("Escolha a prioridade: ");
+        System.out.println("1 - Baixa");
+        System.out.println("2 - Media");
+        System.out.println("3 - Alta");
+
+        int prioridade = validar(1,3);
+
+        switch (prioridade) {
+            case 1:
+                chamado.setPrioridade(Prioridade.BAIXA);
+                break;
+            case 2:
+                chamado.setPrioridade(Prioridade.MEDIA);
+                break;
+            case 3:
+                chamado.setPrioridade(Prioridade.ALTA);
+                break;
+        }
+    }
+
+    public static void categoria(Chamado chamado){
+        System.out.println("Escolha a categoria: ");
+        System.out.println("1 - Hardware");
+        System.out.println("2 - Software");
+        System.out.println("3 - Rede");
+        System.out.println("4 - Outro");
+
+        int altCategoria = validar(1,4);
+
+        switch (altCategoria) {
+            case 1:
+                chamado.setCategoria(Categoria.HARDWARE);
+                break;
+            case 2:
+                chamado.setCategoria(Categoria.SOFTWARE);
+                break;
+            case 3:
+                chamado.setCategoria(Categoria.REDE);
+                break;
+            case 4:
+                chamado.setCategoria(Categoria.OUTROS);
+                break;
+        }
+    }
+    public static void status(Chamado chamado){
+        System.out.println("Escolha o novo status do chamado: ");
+        System.out.println("1 - Aberto");
+        System.out.println("2 - Em andamento");
+        System.out.println("3 - Concluído");
+
+        int altStatus = validar(1,3);
+
+        switch (altStatus) {
+            case 1:
+                chamado.setStatus(Status.ABERTO);
+                break;
+            case 2:
+                chamado.setStatus(Status.EM_ANDAMENTO);
+                break;
+            case 3:
+                chamado.setStatus(Status.CONCLUIDO);
+                break;
+        }
+    }
+
+    public static void exibirChamado(Chamado chamado) {
+        System.out.println("ID: " + chamado.getId());
+        System.out.println("Título: " + chamado.getTitulo());
+        System.out.println("Descrição: " + chamado.getDescricao());
+        System.out.println("Prioridade: " + chamado.getPrioridade());
+        System.out.println("Status: " + chamado.getStatus());
+        System.out.println("Categoria: " + chamado.getCategoria());
+    }
+
+    public static Chamado buscarChamadoPorId(ArrayList<Chamado> listaChamados) {
+        System.out.println("Digite o ID do chamado: ");
+        int buscaId = Integer.parseInt(entrada.nextLine());
+        for (Chamado busca : listaChamados) {
+            if (buscaId == busca.getId()) {
+                return busca;
+            }
+        }
+        return null;
+    }
+
+    public static int validar(int min, int max){
+        int opcao = Integer.parseInt(entrada.nextLine());
+        while (opcao<min||opcao>max){
+            System.out.println("Escolha uma opção válida");
+            opcao=Integer.parseInt(entrada.nextLine());
+        }
+        return opcao;
+    }
+
+
+}
 
 
