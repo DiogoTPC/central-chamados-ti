@@ -81,7 +81,7 @@ public class Main {
                         System.out.println("1 - Prioridade");
                         System.out.println("2 - Categoria");
                         System.out.println("3 - Status");
-                        int atualizar = Integer.parseInt(entrada.nextLine());
+                        int atualizar = validar(1,3);
                         switch (atualizar) {
                             case 1:
                                 prioridade(chamadoEncontrado);
@@ -102,11 +102,10 @@ public class Main {
                     if (chamadoEncontrado == null){
                         System.out.println("Chamado não encontrado");
                     }else if (chamadoEncontrado.getStatus()==Status.CONCLUIDO) {
-                        chamadoEncontrado.setStatus(Status.CONCLUIDO);
-
                         System.out.println("Esse chamado já está finalizado");
                     } else {
                         System.out.println("Chamado concluído com sucesso!");
+                        chamadoEncontrado.setStatus(Status.CONCLUIDO);
                     }
 
                     break;
@@ -206,7 +205,7 @@ public class Main {
 
     public static Chamado buscarChamadoPorId(ArrayList<Chamado> listaChamados) {
         System.out.println("Digite o ID do chamado: ");
-        int buscaId = Integer.parseInt(entrada.nextLine());
+        int buscaId = lerInt();
         for (Chamado busca : listaChamados) {
             if (buscaId == busca.getId()) {
                 return busca;
@@ -216,12 +215,21 @@ public class Main {
     }
 
     public static int validar(int min, int max){
-        int opcao = Integer.parseInt(entrada.nextLine());
+        int opcao = lerInt();
         while (opcao<min||opcao>max){
             System.out.println("Escolha uma opção válida");
-            opcao=Integer.parseInt(entrada.nextLine());
+            opcao=lerInt();
         }
         return opcao;
+    }
+    public static int lerInt(){
+        while (true){
+            try{
+                return Integer.parseInt(entrada.nextLine());
+            } catch (NumberFormatException e){
+                System.out.println("Digite um número válido");
+            }
+        }
     }
 
 
