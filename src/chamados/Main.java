@@ -25,11 +25,11 @@ public class Main {
                     id++;
 
                     System.out.println("Digite o título: ");
-                    String titulo = entrada.nextLine();
+                    String titulo = lerString();
                     chamado.setTitulo(titulo);
 
                     System.out.println("Digite a descrição: ");
-                    String descricao = entrada.nextLine();
+                    String descricao = lerString();
                     chamado.setDescricao(descricao);
 
                     prioridade(chamado);
@@ -55,7 +55,6 @@ public class Main {
                     break;
                 case 3:
                     System.out.println("Buscar Chamados");
-
 
                     Chamado chamadoEncontrado = buscarChamadoPorId(listaChamados);
                     if (chamadoEncontrado != null) {
@@ -230,6 +229,14 @@ public class Main {
                 System.out.println("Digite um número válido");
             }
         }
+    }
+    public static String lerString(){
+        String texto = entrada.nextLine();
+        while (texto.trim().isEmpty()){
+            System.out.println("O campo não pode ficar vazio!");
+            texto= entrada.nextLine();
+        }
+        return texto;
     }
 
 
